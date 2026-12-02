@@ -217,6 +217,9 @@ setopt hist_find_no_dups
 
 export PATH="$PATH:./node_modules/.bin"
 
+# Bun global binaries (omo)
+export PATH="$HOME/.bun/bin:$PATH"
+
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 
@@ -251,3 +254,6 @@ alias compfix="rm -f ~/.cache/zsh/.zcompdump-* && exec zsh"
 
 # To customize prompt, run `p10k configure` or edit ~/.dotfiles/zsh/.p10k.zsh.
 [[ ! -f ~/.dotfiles/zsh/.p10k.zsh ]] || source ~/.dotfiles/zsh/.p10k.zsh
+
+# bun completions
+[ -s "/Users/eskil/.bun/_bun" ] && source "/Users/eskil/.bun/_bun"
