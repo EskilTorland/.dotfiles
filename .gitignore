@@ -1,2 +1,4 @@
 .env
 .claude
+tmux-client-*.log
+.omo/
