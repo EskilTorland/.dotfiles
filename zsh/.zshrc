@@ -114,6 +114,9 @@ _fzf_comprun() {
             fi
           done"
 
+      local pos_file="/tmp/.projects_fzf_pos_$$"
+      rm -f "$pos_file"
+
       result=$(eval "$list_cmd" |
       fzf --ansi \
           --border=rounded \
@@ -126,7 +129,8 @@ _fzf_comprun() {
           --preview-window=right:55%:border-left \
           --expect=ctrl-e,ctrl-v \
           --color='border:109,pointer:222,prompt:110,header:243,hl:114,hl+:114,info:243,marker:107,fg+:222,bg+:237' \
-          --bind="ctrl-x:execute-silent(tmux kill-session -t \$(basename \$(echo {} | sed 's|^[● ] *||' | sed 's|~|$HOME|') | sed 's/^\\.//') 2>/dev/null)+reload($list_cmd)" \
+          --bind="ctrl-x:execute-silent(echo \$(({n} + 1)) > $pos_file; tmux kill-session -t \$(basename \$(echo {} | sed 's|^[● ] *||' | sed 's|~|$HOME|') | sed 's/^\\.//') 2>/dev/null)+reload($list_cmd)" \
+          --bind="load:transform:if [[ -f $pos_file ]]; then p=\$(cat $pos_file); rm -f $pos_file; echo \"pos(\$p)\"; fi" \
           --preview '
               dir=$(echo {} | sed "s|^[● ] *||" | sed "s|~|'"$HOME"'|")
               echo ""
@@ -213,6 +217,9 @@ setopt hist_find_no_dups
 
 export PATH="$PATH:./node_modules/.bin"
 
+# Bun global binaries (omo)
+export PATH="$HOME/.bun/bin:$PATH"
+
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 
@@ -247,3 +254,6 @@ alias compfix="rm -f ~/.cache/zsh/.zcompdump-* && exec zsh"
 
 # To customize prompt, run `p10k configure` or edit ~/.dotfiles/zsh/.p10k.zsh.
 [[ ! -f ~/.dotfiles/zsh/.p10k.zsh ]] || source ~/.dotfiles/zsh/.p10k.zsh
+
+# bun completions
+[ -s "/Users/eskil/.bun/_bun" ] && source "/Users/eskil/.bun/_bun"

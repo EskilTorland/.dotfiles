@@ -6,15 +6,21 @@ return {
 			"rafamadriz/friendly-snippets",
 			"onsails/lspkind.nvim",
 			"nvim-tree/nvim-web-devicons",
+			"moyiz/blink-emoji.nvim",
 		},
 
 		event = { "InsertEnter", "CmdlineEnter" },
-		version = "*",
+		version = "1.*",
 		opts = {
 
 			keymap = {
-				preset = "default",
+				preset = "none",
+				["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
 				["<CR>"] = { "select_and_accept", "fallback" },
+				["<C-space>"] = { "show", "show_documentation", "hide_documentation" },
+				["<C-e>"] = { "hide", "fallback" },
+				["<C-p>"] = { "select_prev", "fallback" },
+				["<C-n>"] = { "select_next", "fallback" },
 			},
 			cmdline = {
 				completion = {
@@ -46,8 +52,19 @@ return {
 			},
 
 			sources = {
-				default = { "lazydev", "lsp", "path", "snippets", "buffer", "copilot" },
+				default = { "lazydev", "lsp", "path", "snippets", "buffer", "copilot", "emoji" },
 				providers = {
+					emoji = {
+						module = "blink-emoji",
+						name = "Emoji",
+						score_offset = 15,
+						opts = {
+							insert = true,
+							trigger = function()
+								return { ":" }
+							end,
+						},
+					},
 					lazydev = {
 						name = "LazyDev",
 						module = "lazydev.integrations.blink",
