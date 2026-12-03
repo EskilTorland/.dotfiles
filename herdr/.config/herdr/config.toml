@@ -63,6 +63,8 @@ accent = "#7E9CD8"
 status_indicators = "symbols"
 tab_bar_right = [
   { type = "zoom" },
+  # Copilot usage this month, refreshed every 5 minutes
+  { type = "command", command = "~/.dotfiles/scripts/copilot-quota.sh", interval_seconds = 300, timeout_seconds = 10 },
   { type = "datetime", format = "%H:%M" },
 ]
 
