@@ -25,6 +25,7 @@ Primary development stack: C#/.NET, TypeScript/JavaScript, Lua, YAML, Liquid (Sh
   herdr/.config/herdr/config.toml  # Herdr multiplexer config (prefix C-a, Kanagawa theme)
   scripts/projects.zsh             # fzf project picker (herdr popup on prefix+p)
   scripts/workspace.zsh            # Herdr workspace helpers used by the picker
+  scripts/copilot-quota.sh         # Copilot usage for the herdr tab bar (via `gh api`)
   zsh/.zshrc                       # Zsh config (Oh My Zsh, P10k, aliases, tools)
   install_mac.sh                   # macOS bootstrap script (Homebrew)
   install_ubuntu.sh                # Ubuntu bootstrap script (apt)
