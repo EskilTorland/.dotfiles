@@ -1,15 +1,7 @@
 return {
 	{
 		"folke/sidekick.nvim",
-		opts = {
-			-- add any options here
-			cli = {
-				mux = {
-					backend = "tmux",
-					enabled = false,
-				},
-			},
-		},
+		opts = {},
 		keys = {
 			{
 				"<tab>",
@@ -86,9 +78,9 @@ return {
 			{
 				"<leader>ac",
 				function()
-					require("sidekick.cli").toggle({ name = "opencode", focus = true })
+					require("sidekick.cli").toggle({ name = "claude", focus = true })
 				end,
-				desc = "Sidekick Toggle OpenCode",
+				desc = "Sidekick Toggle Claude",
 			},
 		},
 	},
