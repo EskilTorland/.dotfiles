@@ -13,6 +13,8 @@ Primary development stack: C#/.NET, TypeScript/JavaScript, Lua, YAML, Liquid (Sh
 
 ```
 .dotfiles/
+  agents/.agents/skills/<name>/     # Agent skills shared by every harness (SKILL.md each)
+  agents/.agents/.skill-lock.json  # `npx skills` lock for third-party skills
   ghostty/.config/ghostty/config   # Ghostty terminal config
   git/.gitconfig                   # Git identity, delta pager, merge settings
   git/.gitignore_global            # Global gitignore
@@ -160,5 +162,11 @@ Prefixes: `feat:`, `fix:`, `refactor:`, `chore:`, `docs:`, `style:`.
 - **DAP (debugging):** netcoredbg for .NET on macOS ARM64, with VS Code
   `launch.json` support. Config across `dap.lua`, `dap-ui.lua`, `dap-mason.lua`.
 - **AI tools:** GitHub Copilot (`copilot.lua`) and Claude Code (`claude.lua`).
+- **Agent skills:** One harness-agnostic folder. The `agents` package stows
+  `~/.agents` as a symlink into the repo, so `~/.agents/skills` (read natively
+  by omo and Copilot CLI) is the repo. Claude Code gets `~/.claude/skills ->
+  ../.agents/skills`. Add skills by creating `agents/.agents/skills/<name>/SKILL.md`
+  or with `npx skills add <repo> -g`, which writes straight into the repo. The
+  `herdr` skill is `herdr --skill` output; regenerate it after `herdr update`.
 - **Zsh workflow:** Oh My Zsh + Powerlevel10k. Key tools: fzf, fd, bat, eza,
   zoxide, delta. Custom `projects()` for fzf-powered herdr workspace switching.
