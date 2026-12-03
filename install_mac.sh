@@ -73,6 +73,18 @@ if ! herdr plugin list 2>/dev/null | grep -q "local.vim-navigator"; then
   herdr plugin install bojackduy/nvim-herdr-navigation/herdr-vim-navigator --yes
 fi
 
+# Install GNU Stow (symlinks dotfiles packages into $HOME)
+brew install stow
+
+# Shared agent skills: ~/.agents/skills is read by omo and Copilot CLI
+stow -d "$HOME/.dotfiles" -t "$HOME" agents
+
+# Claude Code only reads ~/.claude/skills, so point it at the shared folder
+if [ ! -e "$HOME/.claude/skills" ]; then
+  mkdir -p "$HOME/.claude"
+  ln -s ../.agents/skills "$HOME/.claude/skills"
+fi
+
 
 # Provide instructions for setting the font in iTerm2
 echo "Please set the font in iTerm2 to Meslo LG Nerd Font for best experience."
