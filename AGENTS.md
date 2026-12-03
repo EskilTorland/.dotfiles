@@ -3,7 +3,7 @@
 ## Repository Overview
 
 Personal dotfiles for a macOS ARM64 development environment. Manages configuration
-for Neovim, Zsh, Tmux, Git, and Ghostty terminal. The directory layout is GNU
+for Neovim, Zsh, Herdr, Git, and Ghostty terminal. The directory layout is GNU
 Stow-compatible: each tool gets a top-level directory mirroring its home-directory
 target paths (e.g., `nvim/.config/nvim/` maps to `~/.config/nvim/`).
 
@@ -22,8 +22,9 @@ Primary development stack: C#/.NET, TypeScript/JavaScript, Lua, YAML, Liquid (Sh
     lua/set.lua                    # Vim options (tabs, undo, numbers, scroll)
     lua/remap.lua                  # Key remappings
     lua/plugins/*.lua              # One file per plugin (lazy.nvim spec)
-  tmux/.tmux.conf                  # Tmux config (prefix C-a, Catppuccin theme)
-  tmux/plugins/                    # TPM and vendored tmux plugins
+  herdr/.config/herdr/config.toml  # Herdr multiplexer config (prefix C-a, Kanagawa theme)
+  scripts/projects.zsh             # fzf project picker (herdr popup on prefix+p)
+  scripts/workspace.zsh            # Herdr workspace helpers used by the picker
   zsh/.zshrc                       # Zsh config (Oh My Zsh, P10k, aliases, tools)
   install_mac.sh                   # macOS bootstrap script (Homebrew)
   install_ubuntu.sh                # Ubuntu bootstrap script (apt)
@@ -44,8 +45,8 @@ bash install_ubuntu.sh
 # Neovim plugins are managed by lazy.nvim — open Neovim and run:
 :Lazy sync
 
-# Tmux plugins are managed by TPM — inside tmux press:
-# prefix + I   (to install plugins)
+# Herdr plugins are installed by install_mac.sh; apply config edits with:
+herdr server reload-config
 
 # Symlink a tool config into the home directory
 stow -d ~/.dotfiles -t ~ nvim
@@ -117,11 +118,11 @@ No `.editorconfig`, `.shellcheckrc`, or pre-commit hooks exist in this repo.
 
 - All lowercase for directories and files.
 - Hyphens (`-`) as word separators in Lua plugin filenames:
-  `tmux-navigator.lua`, `dap-ui.lua`, `render-markdown.lua`.
+  `herdr-navigation.lua`, `dap-ui.lua`, `render-markdown.lua`.
 - Single-word filenames where possible: `lsp.lua`, `snacks.lua`, `trouble.lua`.
 - Install scripts follow `install_<platform>.sh` pattern.
 - Top-level directories match the tool they configure: `nvim/`, `zsh/`,
-  `git/`, `tmux/`, `ghostty/`.
+  `git/`, `herdr/`, `ghostty/`.
 
 ## Commit Message Conventions
 
@@ -149,11 +150,14 @@ Prefixes: `feat:`, `fix:`, `refactor:`, `chore:`, `docs:`, `style:`.
 - **Neovim plugin organization:** One file per plugin in `lua/plugins/`, each
   auto-discovered by lazy.nvim via `{ import = "plugins" }` in `init.lua`.
 - **Leader key:** Space (`<leader>` = `" "`), set in `init.lua` before plugins load.
-- **Color theme:** Gruvbox Material (soft) across Neovim, Ghostty, and bat.
-- **Tmux:** `vim-tmux-navigator` for Ctrl+hjkl pane navigation. Prefix is `C-a`.
+- **Color theme:** Kanagawa (Wave) across Neovim, Ghostty, herdr, bat, and the
+  projects picker.
+- **Herdr:** Terminal multiplexer, prefix `C-a`. `nvim-herdr-navigation` (Neovim
+  plugin plus the `local.vim-navigator` herdr plugin) gives Ctrl+hjkl navigation
+  across Neovim splits and herdr panes.
 - **LSP servers:** Managed by Mason. Configured in `lua/plugins/lsp.lua`.
 - **DAP (debugging):** netcoredbg for .NET on macOS ARM64, with VS Code
   `launch.json` support. Config across `dap.lua`, `dap-ui.lua`, `dap-mason.lua`.
 - **AI tools:** GitHub Copilot (`copilot.lua`) and Claude Code (`claude.lua`).
 - **Zsh workflow:** Oh My Zsh + Powerlevel10k. Key tools: fzf, fd, bat, eza,
-  zoxide, delta. Custom `projects()` for fzf-powered tmux session switching.
+  zoxide, delta. Custom `projects()` for fzf-powered herdr workspace switching.

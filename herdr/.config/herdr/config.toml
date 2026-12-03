@@ -1,0 +1,71 @@
+onboarding = false
+[theme]
+name = "kanagawa"
+
+[theme.custom]
+# Let Ghostty's Kanagawa Wave background show through
+panel_bg = "reset"
+
+[keys]
+prefix = "ctrl+a"
+split_vertical = "prefix+i"
+split_horizontal = "prefix+minus"
+zoom = "prefix+m"
+# prefix+s opens the goto picker (was tmux-sessionx); settings moves to prefix+comma
+goto = "prefix+s"
+settings = "prefix+comma"
+# prefix+p is the projects popup, so previous tab moves to N (pairs with prefix+n)
+previous_tab = "prefix+shift+n"
+# Left option is alt in Ghostty: alt+1..9 jumps straight to a tab
+switch_tab = "alt+1..9"
+# Workspaces are stacked in the sidebar, so J/K walk down/up
+next_workspace = "prefix+shift+j"
+previous_workspace = "prefix+shift+k"
+# ctrl+l is taken by pane navigation; clear the screen through the prefix instead
+clear_pane = "prefix+ctrl+l"
+
+[[keys.command]]
+key = "prefix+p"
+type = "popup"
+command = "~/.dotfiles/scripts/projects.zsh"
+description = "projects"
+width = "90%"
+height = "85%"
+
+# Ctrl+hjkl across Neovim splits and herdr panes (bojackduy/nvim-herdr-navigation)
+[[keys.command]]
+key = "ctrl+h"
+type = "plugin_action"
+command = "local.vim-navigator.left"
+description = "Vim-aware pane left"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "plugin_action"
+command = "local.vim-navigator.down"
+description = "Vim-aware pane down"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "plugin_action"
+command = "local.vim-navigator.up"
+description = "Vim-aware pane up"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "plugin_action"
+command = "local.vim-navigator.right"
+description = "Vim-aware pane right"
+
+[ui]
+# Kanagawa crystal blue, matching the projects picker
+accent = "#7E9CD8"
+status_indicators = "symbols"
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "datetime", format = "%H:%M" },
+]
+
+# Desktop notifications through Ghostty when background agents finish or need input
+[ui.toast]
+delivery = "terminal"

@@ -62,25 +62,16 @@ fi
 brew tap homebrew/cask
 brew install --cask font-meslo-lg-nerd-font
 
-PLUGINS_DIR="$HOME/.dotfiles/tmux/plugins"
+# Install herdr (terminal multiplexer)
+brew install herdr
 
-brew install tmux
+# Install jq (used by scripts/workspace.zsh)
+brew install jq
 
-mkdir -p "$PLUGINS_DIR"
-
-# install tmux plugin manager
-if [ ! -d "$PLUGINS_DIR/tpm" ]; then
-    git clone https://github.com/tmux-plugins/tpm "$PLUGINS_DIR/tpm"
+# Install herdr plugin for Ctrl+hjkl navigation across Neovim splits and herdr panes
+if ! herdr plugin list 2>/dev/null | grep -q "local.vim-navigator"; then
+  herdr plugin install bojackduy/nvim-herdr-navigation/herdr-vim-navigator --yes
 fi
-
-# Clone tmux-sensible plugin
-if [ ! -d "$PLUGINS_DIR/tmux-sensible" ]; then
-    git clone https://github.com/tmux-plugins/tmux-sensible "$PLUGINS_DIR/tmux-sensible"
-fi
-
-
-  # Install the plugins using TPM
-  "$PLUGINS_DIR/tpm/bin/install_plugins"
 
 
 # Provide instructions for setting the font in iTerm2
