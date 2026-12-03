@@ -8,7 +8,7 @@ cursor-style = block
 macos-titlebar-style = hidden
 maximize
 keybind = global:opt+space=toggle_quick_terminal
-font-feature = -calt                                                                                 
+font-feature = -calt
 font-size = 13
 
 macos-option-as-alt = left
