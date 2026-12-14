@@ -1,3 +1,5 @@
 .env
 /.claude
 /.omo/
+# Machine-local Neovim config (work infrastructure, see nvim/.config/nvim/lua/plugins/dadbod.lua)
+nvim/.config/nvim/lua/local/
