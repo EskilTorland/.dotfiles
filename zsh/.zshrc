@@ -24,8 +24,6 @@ export ZSH_COMPDUMP="${HOME}/.cache/zsh/.zcompdump-${ZSH_VERSION}"
 
 plugins=(git zsh-syntax-highlighting zsh-autosuggestions)
 
-export LANG=en_US@UTF-8
-
 source $ZSH/oh-my-zsh.sh
 
 # Aliases for vim and vi
@@ -42,7 +40,8 @@ export VISUAL=nvim
 export EDITOR="$VISUAL"
 
 # Powerlevel10k theme configuration
-source $(brew --prefix)/share/powerlevel10k/powerlevel10k.zsh-theme
+source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
+# To customize prompt, run `p10k configure` or edit ~/.dotfiles/zsh/.p10k.zsh.
 [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
 
 # fzf configuration
@@ -179,9 +178,6 @@ export PATH="/Users/eskil/.rd/bin:$PATH"
 
 alias glog="git log --oneline --graph --decorate --all"
 alias compfix="rm -f ~/.cache/zsh/.zcompdump-* && exec zsh"
-
-# To customize prompt, run `p10k configure` or edit ~/.dotfiles/zsh/.p10k.zsh.
-[[ ! -f ~/.dotfiles/zsh/.p10k.zsh ]] || source ~/.dotfiles/zsh/.p10k.zsh
 
 # bun completions
 [ -s "/Users/eskil/.bun/_bun" ] && source "/Users/eskil/.bun/_bun"
