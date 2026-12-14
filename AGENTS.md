@@ -14,7 +14,11 @@ Primary development stack: C#/.NET, TypeScript/JavaScript, Lua, YAML, Liquid (Sh
 ```
 .dotfiles/
   agents/.agents/skills/<name>/     # Agent skills shared by every harness (SKILL.md each)
+  agents/.agents/AGENTS.md         # Global agent instructions shared by every harness
   agents/.agents/.skill-lock.json  # `npx skills` lock for third-party skills
+  claude/.claude/                  # Claude Code: CLAUDE.md and skills link into agents/
+  copilot/.copilot/                # Copilot CLI settings, MCP servers, instructions link
+  omo/.omo/                        # omo model routing (omo.jsonc), settings, MCP servers
   ghostty/.config/ghostty/config   # Ghostty terminal config
   git/.gitconfig                   # Git identity, delta pager, merge settings
   git/.gitignore_global            # Global gitignore
@@ -162,6 +166,10 @@ Prefixes: `feat:`, `fix:`, `refactor:`, `chore:`, `docs:`, `style:`.
 - **DAP (debugging):** netcoredbg for .NET on macOS ARM64, with VS Code
   `launch.json` support. Config across `dap.lua`, `dap-ui.lua`, `dap-mason.lua`.
 - **AI tools:** GitHub Copilot (`copilot.lua`) and Claude Code (`claude.lua`).
+- **Agent configs:** Global instructions live in `agents/.agents/AGENTS.md`,
+  linked as `~/.claude/CLAUDE.md` (also read by omo) and
+  `~/.copilot/copilot-instructions.md`. The `claude` and `omo` packages stow
+  Claude Code and omo settings, model routing, and MCP servers.
 - **Agent skills:** One harness-agnostic folder. The `agents` package stows
   `~/.agents` as a symlink into the repo, so `~/.agents/skills` (read natively
   by omo and Copilot CLI) is the repo. Claude Code gets `~/.claude/skills ->

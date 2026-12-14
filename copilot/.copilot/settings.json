@@ -1,0 +1,8 @@
+{
+  "experimental": true,
+  "model": "hydrafusion",
+  "skillDirectories": [],
+  "disabledMcpServers": [
+    "datadog"
+  ]
+}
