@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "atlassian": {
+      "tools": [
+        "*"
+      ],
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v2/mcp",
+      "headers": {}
+    },
+    "datadog": {
+      "tools": [
+        "*"
+      ],
+      "type": "http",
+      "url": "https://mcp.datadoghq.eu/api/unstable/mcp-server/mcp",
+      "headers": {}
+    }
+  }
+}

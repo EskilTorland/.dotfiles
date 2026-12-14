@@ -76,14 +76,9 @@ fi
 # Install GNU Stow (symlinks dotfiles packages into $HOME)
 brew install stow
 
-# Shared agent skills: ~/.agents/skills is read by omo and Copilot CLI
-stow -d "$HOME/.dotfiles" -t "$HOME" agents
-
-# Claude Code only reads ~/.claude/skills, so point it at the shared folder
-if [ ! -e "$HOME/.claude/skills" ]; then
-  mkdir -p "$HOME/.claude"
-  ln -s ../.agents/skills "$HOME/.claude/skills"
-fi
+# Agent skills and global instructions (agents), plus Claude Code, Copilot CLI
+# and omo configs; Claude's CLAUDE.md and skills link back into agents
+stow -d "$HOME/.dotfiles" -t "$HOME" agents claude copilot omo
 
 
 # Provide instructions for setting the font in iTerm2
