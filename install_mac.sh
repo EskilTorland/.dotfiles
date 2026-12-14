@@ -37,6 +37,9 @@ brew install zsh-autosuggestions
 # Install neovim
 brew install neovim
 
+# Install tree-sitter CLI (nvim-treesitter compiles parsers with it)
+brew install tree-sitter-cli
+
 # Install fzf
 brew install fzf
 

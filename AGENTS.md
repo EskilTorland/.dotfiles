@@ -66,8 +66,8 @@ There are no tests for this dotfiles repository. The Neovim config includes
 
 ## Linting and Formatting
 
-Formatting is configured inside Neovim via `none-ls.nvim` (null-ls) with
-format-on-save (`BufWritePre` autocmd). There is no CI or pre-commit enforcement.
+Formatting is configured inside Neovim via `conform.nvim` (`lua/plugins/conform.lua`)
+with format-on-save. There is no CI or pre-commit enforcement.
 
 | Language     | Formatter/Linter | Notes                                    |
 |--------------|------------------|------------------------------------------|
@@ -75,7 +75,10 @@ format-on-save (`BufWritePre` autocmd). There is no CI or pre-commit enforcement
 | JS/TS        | Prettier         | Uses project-local `./node_modules/.bin` |
 | YAML         | Prettier         | 2-space tab width                        |
 | Liquid       | Prettier         | With `@shopify/prettier-plugin-liquid`   |
-| JS/TS (lint) | ESLint           | Via none-ls-extras                       |
+| Go           | goimports, gofumpt |                                        |
+| Terraform    | terraform fmt    |                                          |
+| C#           | CSharpier        | Only when the repo's dotnet tool manifest has it |
+| JS/TS (lint) | ESLint           | ESLint language server (Mason)           |
 
 No `.editorconfig`, `.shellcheckrc`, or pre-commit hooks exist in this repo.
 
