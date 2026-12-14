@@ -74,58 +74,30 @@ return {
 				padding = { left = 1, right = 0 },
 			})
 
+			local mode_color = {
+				n = colors.red,
+				i = colors.green,
+				v = colors.blue,
+				V = colors.blue,
+				["\22"] = colors.blue,
+				c = colors.magenta,
+				s = colors.orange,
+				S = colors.orange,
+				["\19"] = colors.orange,
+				R = colors.violet,
+				r = colors.cyan,
+				["!"] = colors.red,
+				t = colors.red,
+			}
+
 			ins_left({
-				function()
-					local mode_map = {
-						n = "Normal",
-						i = "Insert",
-						v = "Visual",
-						["\22"] = "V-Block",
-						V = "V-Line",
-						c = "Command",
-						no = "Normal",
-						s = "Select",
-						S = "S-Line",
-						["\19"] = "S-Block",
-						ic = "Insert",
-						R = "Replace",
-						Rv = "V-Replace",
-						cv = "Ex",
-						ce = "Ex",
-						r = "Prompt",
-						rm = "More",
-						["r?"] = "Confirm",
-						["!"] = "Shell",
-						t = "Terminal",
-					}
-					return mode_map[vim.fn.mode()] .. " "
+				"mode",
+				fmt = function(str)
+					return str:sub(1, 1) .. str:sub(2):lower()
 				end,
 				color = function()
-					local mode_color = {
-						n = colors.red,
-						i = colors.green,
-						v = colors.blue,
-						[""] = colors.blue,
-						V = colors.blue,
-						c = colors.magenta,
-						no = colors.red,
-						s = colors.orange,
-						S = colors.orange,
-						[""] = colors.orange,
-						ic = colors.yellow,
-						R = colors.violet,
-						Rv = colors.violet,
-						cv = colors.red,
-						ce = colors.red,
-						r = colors.cyan,
-						rm = colors.cyan,
-						["r?"] = colors.cyan,
-						["!"] = colors.red,
-						t = colors.red,
-					}
-					return { fg = mode_color[vim.fn.mode()] }
+					return { fg = mode_color[vim.fn.mode():sub(1, 1)] }
 				end,
-				padding = { right = 1 },
 			})
 
 			ins_left({
