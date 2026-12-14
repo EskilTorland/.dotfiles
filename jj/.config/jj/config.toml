@@ -116,7 +116,7 @@ auto-track-bookmarks = "*"
 # Working copy
 # ──────────────────────────────────────────────
 [working-copy]
-eol-conversion = "input-output"
+eol-conversion = "none"
 # ──────────────────────────────────────────────
 # Snapshot settings
 # ──────────────────────────────────────────────
