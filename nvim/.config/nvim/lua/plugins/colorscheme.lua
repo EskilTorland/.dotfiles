@@ -18,9 +18,6 @@ return {
 						MiniDiffSignAdd = { bg = "none" },
 						MiniDiffSignChange = { bg = "none" },
 						MiniDiffSignDelete = { bg = "none" },
-						GitSignsAdd = { bg = "none" },
-						GitSignsChange = { bg = "none" },
-						GitSignsDelete = { bg = "none" },
 						BlinkCmpMenuBorder = { bg = "none" },
 					}
 				end,

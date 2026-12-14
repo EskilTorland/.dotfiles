@@ -38,8 +38,6 @@ return {
 				end,
 			})
 
-			local lspconfig_defaults = require("lspconfig").util.default_config
-			lspconfig_defaults.capabilities = require("blink.cmp").get_lsp_capabilities(lspconfig_defaults.capabilities)
 			vim.lsp.config("*", {
 				capabilities = require("blink.cmp").get_lsp_capabilities(),
 			})
@@ -93,13 +91,10 @@ return {
 					"github:Crashdummyy/mason-registry",
 				},
 			})
-			require("mason-lspconfig").setup({
-				automatic_enable = {
-					exclude = { "terraformls" },
-				},
-				ensure_installed = { "eslint" },
 
 			vim.lsp.config("terraformls", {
+				-- terraform-ls logs every job to stderr, which floods lsp.log
+				cmd = { "terraform-ls", "serve", "-log-file=/dev/null" },
 				capabilities = require("blink.cmp").get_lsp_capabilities(),
 				on_attach = function(client)
 					client.server_capabilities.semanticTokensProvider = nil
@@ -111,107 +106,133 @@ return {
 						},
 					},
 				},
-			}),
+			})
 
-				vim.lsp.config("vtsls", {
-					on_attach = function(client, bufnr)
-						client.server_capabilities.documentFormattingProvider = false
-					end,
-					settings = {
-						vtsls = {
-							tsserver = {
-								globalPlugins = {
-									{
-										name = "@styled/typescript-styled-plugin",
-										location = "/usr/local/lib/node_modules/@styled/typescript-styled-plugin",
-										enableForWorkspaceTypeScriptVersions = true,
-									},
+			vim.lsp.config("vtsls", {
+				on_attach = function(client, bufnr)
+					client.server_capabilities.documentFormattingProvider = false
+				end,
+				settings = {
+					vtsls = {
+						tsserver = {
+							globalPlugins = {
+								{
+									name = "@styled/typescript-styled-plugin",
+									location = "/usr/local/lib/node_modules/@styled/typescript-styled-plugin",
+									enableForWorkspaceTypeScriptVersions = true,
 								},
 							},
 						},
-						typescript = {
-							preferences = {
-								importModuleSpecifierPreference = "non-relative",
-							},
+					},
+					typescript = {
+						preferences = {
+							importModuleSpecifierPreference = "non-relative",
 						},
 					},
-				}),
+				},
+			})
 
-				vim.lsp.config("yamlls", {
-					settings = {
-						yaml = {
-							format = {
-								enable = true,
-							},
-							schemaStore = {
-								enable = true,
-								url = "https://www.schemastore.org/api/json/catalog.json",
-							},
-							schemas = {
-								-- kubernetes = "/*.yaml",
-								--	["https://spec.openapis.org/oas/3.0/schema/2024-10-18"] = "*.yaml",
-							},
+			vim.lsp.config("yamlls", {
+				settings = {
+					yaml = {
+						format = {
+							enable = true,
+						},
+						schemaStore = {
+							enable = true,
+							url = "https://www.schemastore.org/api/json/catalog.json",
+						},
+						schemas = {
+							-- kubernetes = "/*.yaml",
+							--	["https://spec.openapis.org/oas/3.0/schema/2024-10-18"] = "*.yaml",
 						},
 					},
-				}),
+				},
+			})
 
-				vim.lsp.config("jsonls", {
-					settings = {
-						json = {
-							format = { enable = true },
-							validate = { enable = true },
+			vim.lsp.config("jsonls", {
+				settings = {
+					json = {
+						format = { enable = true },
+						validate = { enable = true },
+					},
+				},
+			})
+
+			vim.lsp.config("pyright", {
+				before_init = function(_, config)
+					local venv_path = vim.fs.find({ ".venv", "venv" }, {
+						path = config.root_dir,
+						type = "directory",
+						upward = false,
+					})[1]
+					if venv_path then
+						config.settings = config.settings or {}
+						config.settings.python = config.settings.python or {}
+						config.settings.python.pythonPath = vim.fs.joinpath(venv_path, "bin", "python")
+					end
+				end,
+				settings = {
+					python = {
+						analysis = {
+							autoSearchPaths = true,
+							useLibraryCodeForTypes = true,
 						},
 					},
-				}),
+				},
+			})
 
-				vim.lsp.config("pyright", {
-					before_init = function(_, config)
-						local venv_path = vim.fs.find({ ".venv", "venv" }, {
-							path = config.root_dir,
-							type = "directory",
-							upward = false,
-						})[1]
-						if venv_path then
-							config.settings = config.settings or {}
-							config.settings.python = config.settings.python or {}
-							config.settings.python.pythonPath = vim.fs.joinpath(venv_path, "bin", "python")
+			vim.lsp.config("roslyn", {
+				cmd = {
+					vim.fs.joinpath(vim.fn.stdpath("data") --[[@as string]], "mason", "bin", "roslyn"),
+					"--logLevel=Information",
+					"--extensionLogDirectory=" .. vim.fs.dirname(vim.lsp.log.get_filename()),
+					"--stdio",
+				},
+				settings = {
+					["csharp|completion"] = {
+						dotnet_provide_regex_completions = true,
+						dotnet_show_completion_items_from_unimported_namespaces = true,
+						dotnet_show_name_completion_suggestions = true,
+					},
+					["csharp|background_analysis"] = {
+						dotnet_analyzer_diagnostics_scope = "fullSolution",
+						dotnet_compiler_diagnostics_scope = "fullSolution",
+					},
+				},
+			})
+
+			-- pnpm hides undeclared plugins (eslint-config-next's eslint-plugin-react) in
+			-- node_modules/.pnpm/node_modules; pnpm's eslint shim puts that on NODE_PATH, so match it
+			vim.lsp.config("eslint", {
+				cmd = function(dispatchers, config)
+					local cmd = "vscode-eslint-language-server"
+					local env
+					if config.root_dir then
+						local local_cmd = vim.fs.joinpath(config.root_dir, "node_modules/.bin", cmd)
+						if vim.fn.executable(local_cmd) == 1 then
+							cmd = local_cmd
 						end
-					end,
-					settings = {
-						python = {
-							analysis = {
-								autoSearchPaths = true,
-								useLibraryCodeForTypes = true,
-							},
-						},
-					},
-				}),
+						local pnpm_modules = vim.fs.joinpath(config.root_dir, "node_modules/.pnpm/node_modules")
+						if vim.uv.fs_stat(pnpm_modules) then
+							env = { NODE_PATH = pnpm_modules }
+						end
+					end
+					return vim.lsp.rpc.start({ cmd, "--stdio" }, dispatchers, { env = env })
+				end,
+			})
 
-				vim.lsp.config("roslyn", {
-					cmd = {
-						vim.fs.joinpath(vim.fn.stdpath("data") --[[@as string]], "mason", "bin", "roslyn"),
-						"--logLevel=Information",
-						"--extensionLogDirectory=" .. vim.fs.dirname(vim.lsp.get_log_path()),
-						"--stdio",
-					},
-					settings = {
-						["csharp|completion"] = {
-							dotnet_provide_regex_completions = true,
-							dotnet_show_completion_items_from_unimported_namespaces = true,
-							dotnet_show_name_completion_suggestions = true,
-						},
-						["csharp|background_analysis"] = {
-							dotnet_analyzer_diagnostics_scope = "fullSolution",
-							dotnet_compiler_diagnostics_scope = "fullSolution",
-						},
-					},
-				}),
+			vim.lsp.config("shopify_theme_ls", {
+				root_dir = function()
+					return vim.uv.cwd()
+				end,
+			})
 
-				vim.lsp.config("shopify_theme_ls", {
-					root_dir = function()
-						return vim.uv.cwd()
-					end,
-				}),
+			require("mason-lspconfig").setup({
+				automatic_enable = {
+					exclude = { "terraformls" },
+				},
+				ensure_installed = { "eslint" },
 			})
 
 			-- Deferred terraform-ls: start after buffer is rendered to avoid freeze
