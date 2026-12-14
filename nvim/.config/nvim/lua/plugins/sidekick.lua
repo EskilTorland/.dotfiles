@@ -1,7 +1,19 @@
 return {
 	{
 		"folke/sidekick.nvim",
-		opts = {},
+		opts = {
+			cli = {
+				tools = {
+					omo = {
+						cmd = { "omo" },
+						-- omo runs as the senpi CLI under bun, so match that command line
+						is_proc = "\\<senpi/dist/bundle/cli\\.js\\>",
+						continue = { "--continue" },
+						resume = { "--resume" },
+					},
+				},
+			},
+		},
 		keys = {
 			{
 				"<tab>",
@@ -81,6 +93,13 @@ return {
 					require("sidekick.cli").toggle({ name = "claude", focus = true })
 				end,
 				desc = "Sidekick Toggle Claude",
+			},
+			{
+				"<leader>ao",
+				function()
+					require("sidekick.cli").toggle({ name = "omo", focus = true })
+				end,
+				desc = "Sidekick Toggle omo",
 			},
 		},
 	},
