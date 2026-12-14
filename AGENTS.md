@@ -23,6 +23,7 @@ Primary development stack: C#/.NET, TypeScript/JavaScript, Lua, YAML, Liquid (Sh
   git/.gitconfig                   # Git identity, delta pager, merge settings
   git/.gitignore_global            # Global gitignore
   jj/.config/jj/config.toml       # Jujutsu (jj) VCS config
+  mise/.config/mise/config.toml   # Global mise tools (node, terraform, tflint, k9s, yazi, gh-dash)
   nvim/.config/nvim/               # Neovim config (lazy.nvim)
     init.lua                       # Entry point: bootstraps lazy.nvim, sets leader
     lua/set.lua                    # Vim options (tabs, undo, numbers, scroll)
@@ -185,3 +186,8 @@ Prefixes: `feat:`, `fix:`, `refactor:`, `chore:`, `docs:`, `style:`.
   `herdr` skill is `herdr --skill` output; regenerate it after `herdr update`.
 - **Zsh workflow:** Oh My Zsh + Powerlevel10k. Key tools: fzf, fd, bat, eza,
   zoxide, delta. Custom `projects()` for fzf-powered herdr workspace switching.
+  `y` opens yazi and cds into its last directory on quit.
+- **Tool versions:** mise manages node and terraform (replacing nvm and tfenv)
+  plus tflint, terraform-docs, k9s, yazi and gh-dash. Repo `.nvmrc` and
+  `.terraform-version` pins are honored. herdr popups: `prefix+d` gh-dash,
+  `prefix+y` yazi.

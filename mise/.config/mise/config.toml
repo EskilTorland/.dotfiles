@@ -1,0 +1,16 @@
+# Global mise tools (replaces nvm and tfenv)
+# Docs: https://mise.jdx.dev/configuration.html
+
+[settings]
+# Honor per-repo .nvmrc / .node-version and .terraform-version pins
+idiomatic_version_file_enable_tools = ["node", "terraform"]
+
+[tools]
+node = "lts"
+terraform = "latest"
+tflint = "latest"
+terraform-docs = "latest"
+k9s = "latest"
+yazi = "latest"
+"github:dlvhdr/gh-dash" = "latest"
+"github:mollerdigital/speed-cli" = "latest"

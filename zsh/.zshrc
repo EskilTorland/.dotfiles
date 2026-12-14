@@ -150,17 +150,14 @@ export PATH="$HOME/.bun/bin:$PATH"
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 
-# NVM (lazy-loaded for fast startup)
-export NVM_DIR="$HOME/.nvm"
-nvm() {
-  unset -f nvm node npm npx
-  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
-  nvm "$@"
+# Yazi file manager: `y` cds into the directory yazi was in when you quit
+y() {
+  local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+  command yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd < "$tmp"
+  [[ -n "$cwd" && "$cwd" != "$PWD" ]] && builtin cd -- "$cwd"
+  rm -f -- "$tmp"
 }
-node() { unset -f nvm node npm npx; [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"; node "$@"; }
-npm() { unset -f nvm node npm npx; [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"; npm "$@"; }
-npx() { unset -f nvm node npm npx; [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"; npx "$@"; }
 
 DOTFILES_DIR="$HOME/.dotfiles"  
 if [ -f "$DOTFILES_DIR/.env" ]; then
@@ -181,3 +178,6 @@ alias compfix="rm -f ~/.cache/zsh/.zcompdump-* && exec zsh"
 
 # bun completions
 [ -s "/Users/eskil/.bun/_bun" ] && source "/Users/eskil/.bun/_bun"
+
+# mise (node, terraform and other CLI tools; see mise/.config/mise/config.toml)
+eval "$(mise activate zsh)"

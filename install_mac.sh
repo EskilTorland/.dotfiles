@@ -83,6 +83,12 @@ brew install stow
 # and omo configs; Claude's CLAUDE.md and skills link back into agents
 stow -d "$HOME/.dotfiles" -t "$HOME" agents claude copilot omo
 
+# Install mise and the global tools it manages (node, terraform, tflint,
+# terraform-docs, k9s, yazi, gh-dash), then install them
+brew install mise
+stow -d "$HOME/.dotfiles" -t "$HOME" mise
+mise install
+
 
 # Provide instructions for setting the font in iTerm2
 echo "Please set the font in iTerm2 to Meslo LG Nerd Font for best experience."

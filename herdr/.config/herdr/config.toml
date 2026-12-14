@@ -32,6 +32,24 @@ description = "projects"
 width = "90%"
 height = "85%"
 
+# GitHub PR/issue dashboard (gh-dash, installed with mise)
+[[keys.command]]
+key = "prefix+d"
+type = "popup"
+command = "mise x -- gh-dash"
+description = "gh-dash"
+width = "90%"
+height = "85%"
+
+# File manager in the focused pane's directory (yazi, installed with mise)
+[[keys.command]]
+key = "prefix+y"
+type = "popup"
+command = "mise x -- yazi"
+description = "yazi"
+width = "90%"
+height = "85%"
+
 # Ctrl+hjkl across Neovim splits and herdr panes (bojackduy/nvim-herdr-navigation)
 [[keys.command]]
 key = "ctrl+h"
