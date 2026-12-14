@@ -168,7 +168,11 @@ Prefixes: `feat:`, `fix:`, `refactor:`, `chore:`, `docs:`, `style:`.
 - **LSP servers:** Managed by Mason. Configured in `lua/plugins/lsp.lua`.
 - **DAP (debugging):** netcoredbg for .NET on macOS ARM64, with VS Code
   `launch.json` support. Config across `dap.lua`, `dap-ui.lua`, `dap-mason.lua`.
-- **AI tools:** GitHub Copilot (`copilot.lua`) and Claude Code (`claude.lua`).
+- **AI tools:** GitHub Copilot via `copilot.lua` (completions through blink.cmp,
+  next edit suggestions through `sidekick.nvim`). `sidekick.nvim` also runs CLI
+  agents in a split: `<leader>ac` Claude Code, `<leader>ao` omo.
+- **Reviewing agent changes:** `codediff.nvim` (`<leader>gd`) shows a live,
+  VS Code style diff of the working tree that updates as agents edit files.
 - **Agent configs:** Global instructions live in `agents/.agents/AGENTS.md`,
   linked as `~/.claude/CLAUDE.md` (also read by omo) and
   `~/.copilot/copilot-instructions.md`. The `claude` and `omo` packages stow
